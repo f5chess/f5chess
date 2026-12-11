@@ -2,88 +2,111 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>F5 Chess Club</title>
-<meta name="description" content="F5 Chess Club · Львів — соцмережі, турнірна таблиця, донати">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="F5 Chess Club · Львів — турнірна таблиця, Instagram, Telegram, донат">
+<meta name="theme-color" content="#202020">
 <style>
-  :root{
-    --bg:#0e0e10; --card:#18181b; --line:#2a2a2e; --text:#f4f4f5; --muted:#a1a1aa; --accent:#e8ff59;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
-  body{min-height:100dvh;display:flex;justify-content:center;padding:40px 18px 32px;
-    background-image:
-      linear-gradient(45deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%),
-      linear-gradient(45deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%);
-    background-size:64px 64px;background-position:0 0,32px 32px}
-  main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:28px}
-  header{text-align:center}
-  .logo{width:76px;height:76px;margin:0 auto 18px;border-radius:20px;background:var(--accent);color:#0e0e10;
-    display:grid;place-items:center;font:800 30px Unbounded,sans-serif;letter-spacing:-1px}
-  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-  h1{font:800 32px/1.05 Unbounded,sans-serif;letter-spacing:-.5px;margin:10px 0 8px}
-  .tagline{color:var(--muted);font-size:16px}
-  nav{display:flex;flex-direction:column;gap:10px}
-  a.link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--card);
-    border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
-  a.link:hover,a.link:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
-  a.link:active{transform:scale(.98)}
-  .num{font:600 12px Unbounded,sans-serif;color:var(--muted);width:22px}
-  .ico{width:22px;height:22px;flex:none;color:var(--accent)}
-  .txt{flex:1;min-width:0}
-  .title{font-weight:600;font-size:16px}
-  .sub{font-size:13px;color:var(--muted);margin-top:2px}
-  .arrow{color:var(--muted);font-size:18px}
-  a.primary{background:var(--accent);border-color:var(--accent);color:#0e0e10}
-  a.primary .num,a.primary .sub,a.primary .arrow,a.primary .ico{color:#0e0e10cc}
-  footer{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+:root {
+  --bg: #202020;
+  --card: #242424;
+  --accent: #CFA6FF;
+  --hover: rgba(207, 166, 255, 0.06);
+  --num: #DDDDDD;
+  --label: #BBBBBB;
+  --white: #FFFFFF;
+  --body: 'SFT Schrifted Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body {
+  color: var(--accent); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  min-height: 100dvh; display: flex; justify-content: center;
+  padding: max(40px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+main { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
+
+/* header */
+.logo { display: block; height: 22px; width: auto; aspect-ratio: 193 / 19; fill: var(--accent); }
+.place { margin-top: 14px; font-size: 12px; font-weight: 300; letter-spacing: .12em; text-transform: uppercase; color: var(--label); }
+
+/* hero */
+.hero { margin-top: 46px; }
+.hero h1 { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.01em; color: var(--accent); text-wrap: balance; }
+.checker { display: block; width: 62%; height: auto; aspect-ratio: 25 / 2; margin-top: 18px; fill: var(--accent); }
+
+/* links */
+.links { display: flex; flex-direction: column; gap: 12px; margin-top: 44px; }
+.link {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px;
+  padding: 20px 20px; background: var(--card); border: 1px solid rgba(255,255,255,.06);
+  color: var(--accent); text-decoration: none; transition: background 120ms ease, border-color 120ms ease;
+}
+.link:hover, .link:focus-visible { background: linear-gradient(var(--hover), var(--hover)), var(--card); border-color: var(--accent); outline: none; }
+.link:active { transform: scale(.99); }
+.link .n { font-size: 13px; font-weight: 300; color: var(--label); font-variant-numeric: tabular-nums; }
+.link .t { font-size: 20px; font-weight: 500; line-height: 1.15; color: var(--accent); }
+.link .s { display: block; margin-top: 4px; font-size: 12px; font-weight: 300; color: var(--label); }
+.link .a { font-size: 20px; font-weight: 300; color: var(--num); }
+
+/* main link: the tournament */
+.link.main { padding: 26px 20px; border-color: var(--accent); }
+.link.main .t { font-size: 26px; font-weight: 700; }
+.link.main .a { color: var(--accent); }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); display: flex; justify-content: space-between; font-size: 12px; font-weight: 300; color: var(--label); letter-spacing: .06em; }
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 36px; }
+  .link .t { font-size: 18px; }
+  .link.main .t { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="logo">F5</div>
-    <div class="eyebrow">Шаховий клуб · Львів</div>
-    <h1>F5 CHESS CLUB</h1>
-    <p class="tagline">Тут грають твої друзі</p>
+    <svg class="logo" viewBox="0 0 193 19" role="img" aria-label="F5 Chess Club"><title>F5 Chess Club</title><path d="M18.9898 18.9902C18.4559 19.0305 17.901 18.9467 17.3253 18.7391C16.7627 18.5457 16.2726 18.2674 15.8552 17.9044C15.112 17.251 14.6636 16.4358 14.5102 15.4583C14.3682 14.5227 14.5145 13.5543 14.9488 12.5531C15.1941 12.0336 15.5299 11.6144 15.9556 11.2955C16.4259 10.9106 16.7613 10.7575 16.9617 10.8363C17.0834 10.8563 17.1053 10.9599 17.0273 11.1469C16.6738 11.9065 16.508 12.6009 16.5295 13.23C16.5354 13.8992 16.7074 14.5225 17.0454 15.1C17.5982 16.0026 18.3847 16.6105 19.405 16.9234C19.6456 17.0179 20.0182 17.0647 20.5228 17.0638C21.0269 17.0767 21.3715 17.006 21.5569 16.8519C21.5712 16.839 21.6074 16.8 21.6654 16.7348C21.7239 16.6558 21.7537 16.6096 21.7544 16.5961C22.1537 16.0027 22.4299 15.2869 22.5829 14.4485C22.8646 12.9753 22.7176 11.616 22.1417 10.3709C21.8137 9.60281 21.326 9.01753 20.6788 8.61499C20.2306 8.31845 19.7066 8.16809 19.1067 8.16393C18.3722 8.1254 17.6179 8.33157 16.8443 8.78243C16.7176 8.85769 16.5468 8.99209 16.3321 9.18559C16.1303 9.39343 15.8809 9.59877 15.5839 9.80161C15.3004 10.0052 15.0705 10.0955 14.8945 10.0726C14.7721 10.0662 14.7133 10.0153 14.7183 9.92003C14.7029 8.39025 14.6795 7.40612 14.6479 6.96763C14.5293 4.80447 14.3363 3.14935 14.0691 2.00226C14.0383 1.80952 14.1971 1.51071 14.5456 1.10579C15.0495 0.599824 15.1804 0.619734 15.5 0.5C15.7924 0.378836 16.5754 0.147942 17.1309 0.204427C17.4122 0.301096 18.8679 0.60899 18.9889 0.642638C20.0893 0.987041 21.0604 1.06529 21.9023 0.877374C22.2617 0.787012 22.456 0.722118 22.4853 0.682707C22.6722 0.501382 22.9134 0.322917 23.209 0.147298C23.461 0.0240033 23.627 -0.0218855 23.7072 0.00961757C23.8139 0.0561643 23.8293 0.152532 23.7535 0.298722C23.7019 0.500796 23.5613 0.711836 23.3315 0.931871C22.5665 1.73812 21.7795 2.31116 20.9706 2.65097C20.0365 3.03881 19.1022 3.16727 18.168 3.03637C17.9511 3.01133 17.4746 2.86348 16.7387 2.59279C16.9917 4.27155 17.097 5.90842 17.0544 7.50339C17.9721 6.90991 18.9072 6.50165 19.86 6.27859C20.7018 6.09068 21.4382 6.09518 22.0688 6.29208C22.7948 6.49397 23.3937 6.90762 23.8656 7.53305C24.3648 8.15989 24.6993 8.93509 24.8691 9.85864C25.0619 10.8653 25.0417 11.9018 24.8086 12.968C24.5898 14.0213 24.1855 14.9694 23.5959 15.8121C22.9882 16.7359 22.197 17.5203 21.2222 18.1653C20.5142 18.6607 19.7702 18.9355 18.9898 18.9902Z"/><path d="M6.89062 18.5752L4.49862 19C4.37782 18.2211 3.77378 13.713 3.67713 12.9342C3.60465 12.4149 3.14558 9.34658 3.04893 8.82733C3.04893 8.80373 3.00061 8.82733 3.00061 8.82733C3.00061 8.87454 3.04893 9.01615 3.00061 9.01615C2.22744 9.15776 1.45427 9.27578 0.681101 9.41739C0.608616 9.41739 0.560294 9.27578 0.51197 9.22857C0.463647 9.18137 0.270355 9.13416 0.246193 9.06335C0.222032 8.87453 0.173708 8.68571 0.149546 8.49689C0.125385 8.40248 0.318678 8.42609 0.415324 8.40248L2.8798 7.97764C2.66235 6.96273 2.34825 5.94783 1.9375 4.95652C1.45427 3.87081 0.874393 2.8559 0.294517 1.81739C0.125386 1.48696 0.0770633 1.10932 0.00457867 0.755279C-0.0195829 0.613664 0.0529006 0.472049 0.19787 0.448447C0.946877 0.306832 1.69589 0.188819 2.46906 0.070807C2.90396 -0.0236029 5.56509 -0.0236021 6 0.0708079C7.40137 0.354038 8.05031 0.0814317 9.5 0.0578292C11.3106 0.0283505 11 0.0578297 11.5 0.556308C11.5 0.556308 11.6988 0.731677 11.7954 0.802484C12 1.05479 11.9404 1.46335 11.9887 1.60497C12.037 1.98261 11.9162 3.8 11.8921 4.17764C11.8679 4.83851 11.8921 5.47578 11.8921 6.13665C11.0947 6.27826 10.2974 6.41988 9.52422 6.53789C9.23429 5.00373 9.45174 3.39876 9.50006 1.84099C9.50006 1.79379 9.42758 1.74658 9.37925 1.77019C8.99267 1.84099 8.60608 1.9118 8.2195 1.95901C6.50403 2.19503 4.71608 1.8882 3.02477 1.55776C3.38719 2.19503 3.70129 2.8559 3.99123 3.49317C4.64359 4.86211 5.03018 6.32547 5.32012 7.81242C7.15639 7.83602 8.99267 8.16646 10.7565 8.66211C10.9256 8.70932 11.0706 8.78013 11.2155 8.82733C11.288 8.85093 11.4813 8.92174 11.4813 9.01615C11.5055 9.08696 11.578 9.55901 11.578 9.62981L9.21012 10.0547C9.18596 9.98385 9.13764 9.93665 9.08932 9.88944C8.55776 9.62981 6.11745 9.11056 5.53757 9.01615C6.06912 12.2025 6.45571 15.3888 6.89062 18.5752Z"/><path d="M41.46 18.2512C37.6766 17.5964 34.6604 14.3948 35.0308 9.01041C35.4806 3.06815 40.4546 1.2976 43.4973 1.2976C45.1377 1.2976 46.196 1.58865 47.2807 2.36478C47.1484 1.80694 46.6987 0.715499 47.9951 0.521466C48.8417 0.375941 49.1328 1.46738 49.318 2.63157C49.4503 3.79577 50.0852 5.12975 48.2861 5.49356C46.6722 5.83312 46.4076 3.23793 43.7354 3.23793C41.46 3.23793 37.8353 4.71743 37.4914 9.2772C37.2004 13.4489 40.0313 15.8501 42.4125 16.1654C44.2646 16.4322 46.8045 15.9713 47.9951 14.6374C49.3973 13.0851 48.4713 12.4545 48.8417 11.4116C49.2915 10.3686 50.6144 10.2716 51.3023 11.169C52.0166 12.0907 51.8314 14.9769 49.1328 16.699C46.9368 18.0814 44.3968 18.7606 41.46 18.2512ZM65.1687 18.4938C63.2109 18.615 63.4755 16.9415 63.2109 15.6318C63.0786 14.8556 62.8405 12.9396 62.5759 10.975C61.1736 10.9992 59.4539 11.0478 57.8664 11.0963C58.422 14.4191 58.6866 17.2083 57.1521 17.2811C55.2207 17.5236 55.353 15.7288 55.0884 14.3706C54.9825 13.837 54.8238 12.6 54.6651 11.1933L53.2893 11.266C51.8341 11.3873 51.8341 9.95632 53.157 9.61676L54.4534 9.42273L54.0301 5.61483C53.7655 3.48047 53.3951 0.618483 54.6386 0.618483C55.8292 0.618483 56.1996 1.17633 57.4167 8.28278L57.5225 8.98615L58.6337 8.81637C59.7449 8.6466 61.0414 8.45256 62.2584 8.35555L62.0203 6.39096C61.6499 4.15958 61.4118 1.39462 62.6288 1.39462C63.8194 1.39462 64.8513 1.80693 65.5921 8.47682C65.8302 8.57383 66.0154 8.67085 66.1477 8.81637C66.4652 9.30146 66.6239 10.0533 65.8302 10.5384C66.3858 14.6616 67.2324 18.3968 65.1687 18.4938ZM69.9632 17.1113C65.9152 15.0739 66.8412 12.4302 68.1377 10.9265C69.3547 9.51975 70.4659 9.08317 72.1857 8.54958C69.3547 8.33129 66.5237 5.39654 69.1166 3.82003C70.4659 3.0439 74.9902 1.68567 76.2337 0.909533C76.9745 0.448705 77.7153 0.569974 78.1916 1.00655C78.6943 1.46738 78.8001 4.15958 78.6943 4.95997C78.562 5.7361 77.9534 5.7361 77.583 5.51782C77.2126 5.29953 76.8422 4.06257 76.4718 3.26218C74.514 3.60174 70.9422 4.71743 70.9422 5.51782C70.9422 6.19693 73.2704 6.6335 75.4929 6.87605C77.7153 7.09433 80.6521 7.19135 81.7633 7.43389C82.8746 7.65218 82.5042 9.34996 81.7633 9.68952C81.0225 10.0291 79.0647 9.68952 76.6041 9.68952C72.5296 9.68952 69.2224 11.9209 69.3547 13.4004C69.487 14.8557 71.8946 16.2381 76.4718 15.9956C80.2288 15.8016 81.4988 15.3165 83.4831 14.2978C82.9804 13.837 82.61 12.7213 84.0916 12.0422C85.3087 11.4843 86.7903 12.9396 86.5522 14.1765C86.2876 15.5348 84.9383 16.3109 82.5042 17.1113C80.0436 17.8874 74.0113 19.1244 69.9632 17.1113ZM94.8983 18.0572C90.5593 17.2083 88.8925 15.9228 87.7283 13.6672C86.5377 11.3873 87.2521 9.10742 88.3368 8.35555C89.3687 7.60367 90.6651 8.79212 90.9032 9.66527C91.1414 10.5142 90.083 10.2959 89.8449 10.5142C89.6068 10.7325 89.2629 11.169 89.9772 12.4545C90.6651 13.8855 93.0198 15.3892 96.3271 15.7045C99.6343 16.0198 101.989 14.3948 101.063 12.1149C100.111 9.88356 95.1365 8.04024 91.6176 7.82196C88.0987 7.60367 87.6225 7.1671 87.7283 5.88163C87.8606 4.57191 92.2261 2.84986 94.6867 1.8797C97.1472 0.885279 98.576 0.157656 99.6343 0.666992C100.693 1.22484 99.502 2.72859 99.1316 3.50472C98.8141 4.2566 98.3378 5.44505 97.2531 5.32378C95.745 5.10549 96.6975 3.06815 96.4593 3.16517C96.2212 3.28644 90.6651 5.32378 90.6651 5.54207C90.6651 5.76036 95.6127 6.09991 98.9464 7.38538C102.227 8.67085 104.45 11.8239 103.629 14.5161C102.809 17.2083 99.2639 18.9546 94.8983 18.0572ZM92.0938 11.4116C92.0938 10.7324 93.8136 10.8295 95.2158 10.9265C98.4437 11.1205 98.4437 12.406 98.3643 12.9153C98.0204 13.8855 96.6975 13.1094 94.8719 12.6C92.9405 12.1149 92.0938 12.1149 92.0938 11.4116ZM112.098 18.0572C107.759 17.2083 106.092 15.9228 104.928 13.6672C103.737 11.3873 104.452 9.10742 105.536 8.35555C106.568 7.60367 107.865 8.79212 108.103 9.66527C108.341 10.5142 107.283 10.2959 107.045 10.5142C106.806 10.7325 106.462 11.169 107.177 12.4545C107.865 13.8855 110.219 15.3892 113.527 15.7045C116.834 16.0198 119.189 14.3948 118.263 12.1149C117.31 9.88356 112.336 8.04024 108.817 7.82196C105.298 7.60367 104.822 7.1671 104.928 5.88163C105.06 4.57191 109.426 2.84986 111.886 1.8797C114.347 0.885279 115.776 0.157656 116.834 0.666992C117.892 1.22484 116.702 2.72859 116.331 3.50472C116.014 4.2566 115.537 5.44505 114.453 5.32378C112.945 5.10549 113.897 3.06815 113.659 3.16517C113.421 3.28644 107.865 5.32378 107.865 5.54207C107.865 5.76036 112.812 6.09991 116.146 7.38538C119.427 8.67085 121.649 11.8239 120.829 14.5161C120.009 17.2083 116.463 18.9546 112.098 18.0572ZM109.293 11.4116C109.293 10.7324 111.013 10.8295 112.415 10.9265C115.643 11.1205 115.643 12.406 115.564 12.9153C115.22 13.8855 113.897 13.1094 112.071 12.6C110.14 12.1149 109.293 12.1149 109.293 11.4116Z"/><path d="M137.421 18.083C133.661 17.4389 130.662 14.2899 131.031 8.99385C131.478 3.14909 136.422 1.40759 139.447 1.40759C141.077 1.40759 142.129 1.69387 143.207 2.45726C143.076 1.90857 142.629 0.835047 143.917 0.644197C144.759 0.501061 145.048 1.57459 145.232 2.71968C145.364 3.86478 145.995 5.17687 144.207 5.53471C142.602 5.8687 142.339 3.31608 139.683 3.31608C137.421 3.31608 133.818 4.77131 133.477 9.25627C133.187 13.3595 136.001 15.7213 138.368 16.0314C140.209 16.2938 142.734 15.8406 143.917 14.5285C145.311 13.0017 144.391 12.3814 144.759 11.3556C145.206 10.3298 146.521 10.2344 147.205 11.117C147.915 12.0236 147.731 14.8625 145.048 16.5563C142.865 17.9161 140.341 18.584 137.421 18.083ZM161.677 18.1308C159.836 17.8922 159.863 17.6059 156.97 17.2719C155.208 17.0811 152.867 17.2719 151.131 17.7491C149.711 18.1308 148.344 19.1327 147.134 17.916C145.977 16.7471 147.896 15.769 148.817 14.7432C149.685 13.6458 150.29 10.9023 150.29 9.13699C150.29 6.70366 148.554 2.17099 148.922 1.35988C149.553 0.0239375 151.131 0.310209 151.657 1.76543C152.025 2.81511 152.999 5.58242 152.999 8.70757C152.999 11.7612 152.841 13.0494 151.789 15.1726C155.129 14.2661 157.338 14.1945 161.862 15.3157C164.202 15.8883 163.518 18.3455 161.677 18.1308ZM176.137 18.2978C174.585 18.2262 174.348 16.3893 173.875 14.8863C172.534 17.1765 170.798 18.0592 168.01 18.083C164.197 18.1069 162.882 13.8605 163.118 10.8308C163.223 8.77914 164.565 3.55465 166.248 1.19289C167.537 -0.119202 168.668 1.40759 168.247 2.36184C167.931 3.10138 166.485 7.56248 166.248 9.42326C165.985 11.2602 165.617 15.5304 168.746 15.3634C172.139 15.1726 172.797 10.1628 173.033 7.68176C173.27 5.20072 173.638 2.69583 173.743 1.6223C173.875 0.524916 175.663 0.310209 176.005 1.40759C176.373 2.48112 175.663 7.25235 175.558 9.9481C175.427 13.0017 176.11 14.2899 176.952 15.7929C177.793 17.3197 177.346 18.3455 176.137 18.2978ZM185.898 17.9876C181.559 17.9876 178.166 16.8425 177.929 15.769C177.693 14.6716 178.613 13.7412 179.902 14.2422C180.033 13.0017 180.27 12.6438 180.138 10.5445C180.033 8.4213 178.771 4.24647 178.271 2.83896C177.798 1.4553 177.798 1.33602 178.376 1.02589C178.981 0.715765 179.718 0.501061 180.138 1.2406C180.638 1.98014 182.637 4.03177 184.399 5.29615C186.135 6.58438 189.212 9.25627 189.554 10.0197C189.896 10.7353 189.448 11.2602 189.212 11.2602C188.975 11.2602 193.078 12.5484 192.999 14.6716C192.841 16.8425 190.29 17.9876 185.898 17.9876ZM181.559 5.82098L182.032 7.6579C182.269 8.61215 182.374 9.25627 182.532 10.0197C183.189 9.90038 186.529 10.2105 186.529 9.87653C186.529 8.85071 182.979 7.03765 181.559 5.82098ZM181.664 15.435C183.005 15.8644 184.136 15.9837 185.451 15.9837C188.528 16.0791 190.29 15.5304 190.737 15.1249C191.211 14.6716 190.053 13.0017 187.318 12.5484C184.636 12.1429 183.926 12.2383 182.242 12.1429C182.242 13.9321 181.927 14.3853 181.664 15.435Z"/></svg>
+    <div class="place">Шаховий клуб · Львів</div>
   </header>
 
-  <nav>
-    <a class="link primary" href="https://www.chessmanager.com/tournaments/6245939629129728" target="_blank" rel="noopener">
-      <span class="num">01</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
-      <span class="txt"><span class="title">Турнірна таблиця</span><span class="sub" style="display:block">Пари, результати, рейтинг</span></span>
-      <span class="arrow">→</span>
+  <section class="hero">
+    <h1>Тут грають твої друзі</h1>
+    <svg class="checker" viewBox="0 0 25 2" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="10" y="0" width="1" height="1"/><rect x="12" y="0" width="1" height="1"/><rect x="14" y="0" width="1" height="1"/><rect x="16" y="0" width="1" height="1"/><rect x="18" y="0" width="1" height="1"/><rect x="20" y="0" width="1" height="1"/><rect x="22" y="0" width="1" height="1"/><rect x="24" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="11" y="1" width="1" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="15" y="1" width="1" height="1"/><rect x="17" y="1" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="21" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/></svg>
+  </section>
+
+  <!-- Щоб змінити посилання, міняйте адресу в href="..." потрібного рядка -->
+  <nav class="links">
+    <a class="link main" href="https://www.chessmanager.com/tournaments/6245939629129728" target="_blank" rel="noopener">
+      <span class="n">01</span>
+      <span><span class="t">Турнірна таблиця</span><span class="s">пари, результати, місця</span></span>
+      <span class="a">→</span>
     </a>
     <a class="link" href="https://www.instagram.com/f5_chess" target="_blank" rel="noopener">
-      <span class="num">02</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-      <span class="txt"><span class="title">Instagram</span><span class="sub" style="display:block">@f5_chess</span></span>
-      <span class="arrow">→</span>
+      <span class="n">02</span>
+      <span><span class="t">Instagram</span><span class="s">@f5_chess</span></span>
+      <span class="a">→</span>
     </a>
     <a class="link" href="https://t.me/f5chess" target="_blank" rel="noopener">
-      <span class="num">03</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="m9 13 8-6"/></svg>
-      <span class="txt"><span class="title">Telegram</span><span class="sub" style="display:block">@f5chess — анонси й реєстрація</span></span>
-      <span class="arrow">→</span>
+      <span class="n">03</span>
+      <span><span class="t">Telegram</span><span class="s">@f5chess · анонси й реєстрація</span></span>
+      <span class="a">→</span>
     </a>
     <a class="link" href="https://send.monobank.ua/jar/A125uwHmzH" target="_blank" rel="noopener">
-      <span class="num">04</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg>
-      <span class="txt"><span class="title">Донат клубу</span><span class="sub" style="display:block">Банка monobank</span></span>
-      <span class="arrow">→</span>
+      <span class="n">04</span>
+      <span><span class="t">Донат клубу</span><span class="s">банка monobank</span></span>
+      <span class="a">→</span>
     </a>
     <a class="link" href="https://www.flat-shop.com" target="_blank" rel="noopener">
-      <span class="num">05</span>
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-      <span class="txt"><span class="title">Flat Shop</span><span class="sub" style="display:block">Наш партнер</span></span>
-      <span class="arrow">→</span>
+      <span class="n">05</span>
+      <span><span class="t">Flat Shop</span><span class="s">партнер клубу</span></span>
+      <span class="a">→</span>
     </a>
   </nav>
 
-  <footer>F5 · Chess Club · Lviv</footer>
+  <footer><span>F5 · Chess Club</span><span>Lviv</span></footer>
 </main>
 </body>
 </html>
