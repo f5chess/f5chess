@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F5 Chess Club</title>
+<meta name="description" content="F5 Chess Club · Львів — соцмережі, турнірна таблиця, донати">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0e10; --card:#18181b; --line:#2a2a2e; --text:#f4f4f5; --muted:#a1a1aa; --accent:#e8ff59;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+  body{min-height:100dvh;display:flex;justify-content:center;padding:40px 18px 32px;
+    background-image:
+      linear-gradient(45deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%),
+      linear-gradient(45deg,#ffffff05 25%,transparent 25%,transparent 75%,#ffffff05 75%);
+    background-size:64px 64px;background-position:0 0,32px 32px}
+  main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:28px}
+  header{text-align:center}
+  .logo{width:76px;height:76px;margin:0 auto 18px;border-radius:20px;background:var(--accent);color:#0e0e10;
+    display:grid;place-items:center;font:800 30px Unbounded,sans-serif;letter-spacing:-1px}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  h1{font:800 32px/1.05 Unbounded,sans-serif;letter-spacing:-.5px;margin:10px 0 8px}
+  .tagline{color:var(--muted);font-size:16px}
+  nav{display:flex;flex-direction:column;gap:10px}
+  a.link{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--card);
+    border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .15s,border-color .15s,background .15s}
+  a.link:hover,a.link:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
+  a.link:active{transform:scale(.98)}
+  .num{font:600 12px Unbounded,sans-serif;color:var(--muted);width:22px}
+  .ico{width:22px;height:22px;flex:none;color:var(--accent)}
+  .txt{flex:1;min-width:0}
+  .title{font-weight:600;font-size:16px}
+  .sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .arrow{color:var(--muted);font-size:18px}
+  a.primary{background:var(--accent);border-color:var(--accent);color:#0e0e10}
+  a.primary .num,a.primary .sub,a.primary .arrow,a.primary .ico{color:#0e0e10cc}
+  footer{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">F5</div>
+    <div class="eyebrow">Шаховий клуб · Львів</div>
+    <h1>F5 CHESS CLUB</h1>
+    <p class="tagline">Тут грають твої друзі</p>
+  </header>
+
+  <nav>
+    <a class="link primary" href="https://www.chessmanager.com/tournaments/6245939629129728" target="_blank" rel="noopener">
+      <span class="num">01</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      <span class="txt"><span class="title">Турнірна таблиця</span><span class="sub" style="display:block">Пари, результати, рейтинг</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://www.instagram.com/f5_chess" target="_blank" rel="noopener">
+      <span class="num">02</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      <span class="txt"><span class="title">Instagram</span><span class="sub" style="display:block">@f5_chess</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://t.me/f5chess" target="_blank" rel="noopener">
+      <span class="num">03</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 4 3 11l6 2 2 6 3-4 5 4 2-15z"/><path d="m9 13 8-6"/></svg>
+      <span class="txt"><span class="title">Telegram</span><span class="sub" style="display:block">@f5chess — анонси й реєстрація</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://send.monobank.ua/jar/A125uwHmzH" target="_blank" rel="noopener">
+      <span class="num">04</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6.5-8 11-8 11z"/></svg>
+      <span class="txt"><span class="title">Донат клубу</span><span class="sub" style="display:block">Банка monobank</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="link" href="https://www.flat-shop.com" target="_blank" rel="noopener">
+      <span class="num">05</span>
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="txt"><span class="title">Flat Shop</span><span class="sub" style="display:block">Наш партнер</span></span>
+      <span class="arrow">→</span>
+    </a>
+  </nav>
+
+  <footer>F5 · Chess Club · Lviv</footer>
+</main>
+</body>
+</html>
