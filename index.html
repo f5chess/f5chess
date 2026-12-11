@@ -20,11 +20,12 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #000000; }
-body {
-  background-color: #000000;
-  /* шаховий патерн: чорні клітинки (100%) і лавандові (20%) */
-  background-image: repeating-conic-gradient(rgba(207, 166, 255, 0.2) 0 25%, transparent 0 50%);
-  background-size: 48px 48px;
+/* фон: графіті-плитка bg.jpg, повторюється, блюр 5px і затемнення */
+body::before {
+  content: ""; position: fixed; inset: -20px; z-index: -1; pointer-events: none;
+  background: url("bg.jpg") repeat;
+  background-size: 560px auto;
+  filter: blur(5px) brightness(0.6);
 }
 body {
   color: var(--accent); font-family: var(--body); font-size: 15px; line-height: 1.5;
