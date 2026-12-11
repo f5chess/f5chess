@@ -48,7 +48,8 @@ main { width: 100%; max-width: 460px; display: flex; flex-direction: column; }
 .links { display: flex; flex-direction: column; gap: 12px; margin-top: 44px; }
 .link {
   display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px;
-  padding: 20px 20px; background: rgba(36, 36, 36, 0.5); border: 1px solid rgba(255,255,255,.08);
+  padding: 20px 20px; background: rgba(36, 36, 36, 0.45); border: 1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
   color: var(--accent); text-decoration: none; transition: background 120ms ease, border-color 120ms ease;
 }
 .link:hover, .link:focus-visible { background: linear-gradient(var(--hover), var(--hover)), rgba(36, 36, 36, 0.5); border-color: var(--accent); outline: none; }
