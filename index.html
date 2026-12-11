@@ -19,7 +19,13 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: var(--bg); }
+html { background: var(--bg); }
+body {
+  background-color: var(--bg);
+  /* шаховий патерн: лавандовий акцент з прозорістю 20% */
+  background-image: repeating-conic-gradient(rgba(207, 166, 255, 0.2) 0 25%, transparent 0 50%);
+  background-size: 48px 48px;
+}
 body {
   color: var(--accent); font-family: var(--body); font-size: 15px; line-height: 1.5;
   min-height: 100dvh; display: flex; justify-content: center;
