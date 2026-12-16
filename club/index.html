@@ -357,10 +357,10 @@ body { overflow-x: clip; }
 .ph-stats .th-stat b .l { color: var(--crimson-text); }
 .ph-stats .th-stat b .s { color: #8E8E8E; }
 .ph-stats .th-stat b .d { color: #9E9E9E; }
-.ph-rib { width: 100vw; margin: 32px 0 0 calc(50% - 50vw); height: 51px; overflow: hidden; color: var(--accent); }
+.ph-rib { width: 100vw; margin: 32px 0 0 calc(50% - 50vw); height: 51px; overflow: hidden; overflow: clip visible; color: var(--accent); }
 .ph-rib > div { display: flex; width: max-content; height: 100%; background: var(--accent); }
 .ph-rib.run > div { animation: marq var(--dur, 30s) linear infinite; }
-.ph-rib .rc { flex: none; height: 51px; width: 95px; display: block; fill: var(--bg); }
+.ph-rib .rc { flex: none; height: 51px; width: 95px; display: block; fill: var(--bg); overflow: visible; }
 .ph-rib .rb { flex: none; display: flex; align-items: center; height: 100%; background: var(--accent); color: var(--bg); padding: 0 32px; font-size: 27px; font-weight: 700; white-space: nowrap; letter-spacing: -.005em; }
 .ph-rib .rb .dia { display: inline-block; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg); margin: 0 17px; }
 .ph-rib .rb .yr { font-family: var(--brandfont); font-weight: 400; font-size: 17px; align-self: flex-start; margin-top: 4px; }
@@ -1183,7 +1183,7 @@ function viewPlayers() {
   return html + '<div class="pctl"><input type="search" class="psearch" data-bind="psearch" placeholder="Пошук гравця" aria-label="Пошук гравця" value="' + esc(S.ui.psearch || '') + '"><div class="pfilt"><button class="' + (!S.ui.pall ? 'on' : '') + '" data-act="pall" data-v="0">Активні</button><button class="' + (S.ui.pall ? 'on' : '') + '" data-act="pall" data-v="1">Усі</button></div></div><div class="pnone" hidden>Нікого не знайдено</div><div class="scroll" style="margin-top:20px"><table class="ttable wide ptable sort-' + so.k + '"><colgroup><col class="c-n"><col class="c-nm"><col><col><col><col><col><col></colgroup><thead><tr><th class="n">№</th><th>Гравець</th>' + th('score', 'Очки', ' mob') + th('games', 'Партії') + th('perf', 'Результат') + th('tourn', 'Турніри') + th('score', 'Очки', ' desk') + th('won', 'Виграні турніри') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div>';
 }
 
-var RIBCHECK = (function () { var c = 19, t = 16, ys = [[0, t], [t, c], [t + c, t]], r = ''; for (var y = 0; y < 3; y++) for (var x = y % 2; x < 5; x += 2) r += '<rect x="' + x * c + '" y="' + ys[y][0] + '" width="' + c + '" height="' + ys[y][1] + '"/>'; return '<svg class="rc" viewBox="0 0 95 51" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + r + '</svg>'; })();
+var RIBCHECK = (function () { var c = 19, t = 16, ys = [[-3, t + 3], [t, c], [t + c, t + 3]], r = ''; for (var y = 0; y < 3; y++) for (var x = y % 2; x < 5; x += 2) r += '<rect x="' + x * c + '" y="' + ys[y][0] + '" width="' + c + '" height="' + ys[y][1] + '"/>'; return '<svg class="rc" viewBox="0 0 95 51" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + r + '</svg>'; })();
 function ribName(t) { return cardTitle(t).replace(/\s+турнір$/i, ''); }
 function playerWins(p) {
   return p.history.filter(function (h) { return h.place === 1 && !h.live; }).map(function (h) { return getT(h.tid); }).filter(function (t) { return t && t.data.rounds.some(roundHasResults); });
