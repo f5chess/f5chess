@@ -875,7 +875,15 @@ function applyRibbons() {
   }
 }
 function fitTileTitles() {
-  ['.pgtab.on', '.ph-tabs .ttab.on'].forEach(function (q) { var at = app.querySelector(q), bar = at && at.parentNode; if (at && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = Math.max(0, at.offsetLeft - bar.offsetLeft - 20); });
+  ['.pgtabs', '.ph-tabs'].forEach(function (q) {
+    var bar = app.querySelector(q); if (!bar) return;
+    var key = location.hash + q, mem = window.__tabSL || (window.__tabSL = {});
+    bar.scrollLeft = mem[key] || 0;
+    var at = bar.querySelector('.on');
+    if (at) { var l = at.offsetLeft - bar.offsetLeft, r = l + at.offsetWidth; if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 40; else if (l < bar.scrollLeft) bar.scrollLeft = Math.max(0, l - 20); }
+    mem[key] = bar.scrollLeft;
+    bar.onscroll = function () { mem[key] = bar.scrollLeft; };
+  });
   var pn = app.querySelector('.ph-name');
   if (pn) { pn.style.fontSize = ''; if (pn.scrollWidth > pn.clientWidth + 1) pn.style.fontSize = (parseFloat(getComputedStyle(pn).fontSize) * pn.clientWidth / pn.scrollWidth * 0.98) + 'px'; }
   var ts = app.querySelectorAll('.ptc-top');
@@ -1188,9 +1196,9 @@ function viewPlayer(id) {
   html += '<div class="ph-stats">' +
     '<div class="th-stat"><b>' + fmt(p.score) + '</b><span>очки</span></div>' +
     '<div class="th-stat"><b>' + games + '</b><span>' + plural(games, 'партія', 'партії', 'партій') + '</span></div>' +
-    '<div class="th-stat"><b>' + pct + '</b><span>результативність</span></div>' +
+    '<div class="th-stat"><b>' + p.tournaments + '</b><span>' + plural(p.tournaments, 'турнір', 'турніри', 'турнірів') + '</span></div>' +
     '<div class="th-stat"><b><span class="w">' + p.wins + '</span><span class="s"> / </span><span class="d">' + p.draws + '</span><span class="s"> / </span><span class="l">' + p.losses + '</span></b><span>перемоги / нічиї / поразки</span></div>' +
-    (function () { var nw = playerWins(p).length; return '<div class="th-stat"><b>' + p.tournaments + '</b><span>' + plural(p.tournaments, 'турнір', 'турніри', 'турнірів') + '</span></div>' +
+    (function () { var nw = playerWins(p).length; return '<div class="th-stat"><b>' + pct + '</b><span>результативність</span></div>' +
     (nw ? '<div class="th-stat"><b>' + nw + '</b><span>' + plural(nw, 'виграний турнір', 'виграні турніри', 'виграних турнірів') + '</span></div>' : '') + '</div>'; })();
   var won = playerWins(p);
   if (won.length) {
