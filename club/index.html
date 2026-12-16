@@ -1165,7 +1165,7 @@ function viewEditor(t, round, before) {
 function viewPlayers() {
   var agg = aggregate(), list = Object.keys(agg).map(function (k) { return agg[k]; });
   list.sort(function (a, b) { return b.score - a.score || b.wins - a.wins || a.name.localeCompare(b.name); });
-  var html = '<h1>Гравці</h1><p class="sub">Турнірний рейтинг клубу</p><p class="sub" style="font-size:13px;margin-top:4px;max-width:62ch;color:var(--dim, var(--muted))">Очки: 1 за перемогу, ½ за нічию в кожній партії всіх турнірів, незалежно від формату. Вільний тур і тай-брейки не враховуються.</p><div class="sect">';
+  var html = '<h1>Гравці</h1><p class="sub">Турнірний рейтинг клубу</p><p class="sub" style="font-size:13px;margin-top:4px;max-width:62ch;color:var(--dim, var(--muted))"><b style="font-weight:600">Очки:</b> 1 за перемогу, ½ за нічию в кожній партії всіх турнірів, незалежно від формату.</p><div class="sect">';
   if (!list.length) return html + '<div class="empty">Гравців ще немає.</div></div>';
   var G = function (p) { return p.wins + p.draws + p.losses; }, PF = function (p) { return G(p) ? (p.wins + p.draws / 2) / G(p) : 0; };
   var keys = { score: function (p) { return p.score; }, games: G, perf: PF, tourn: function (p) { return p.tournaments; }, won: function (p) { return p.titles || 0; } };
