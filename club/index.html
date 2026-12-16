@@ -352,7 +352,7 @@ body { overflow-x: clip; }
 .ph-title + .ph-title { margin-top: 2px; }
 .ph-stats { display: flex; flex-wrap: wrap; gap: 18px 0; margin-top: 16px; }
 .ph-stats .th-stat { padding-right: 32px; padding-left: 16px; }
-@media (max-width: 640px) { .ph-stats { row-gap: 8px; } .ph-stats > .th-stat.th-stat { padding: 14px 20px 0 12px; min-height: 64px; } .ph-stats .th-stat b { font-size: 32px; } .ph-stats > .th-stat:nth-child(6) > span { white-space: normal; max-width: 64px; line-height: 1.2; } .ph-stats .th-stat > span { font-size: 11px; } .ph-stats > .th-stat { order: 9; } .ph-stats > .th-stat:nth-child(1) { order: 1; } .ph-stats > .th-stat:nth-child(2) { order: 2; } .ph-stats > .th-stat:nth-child(3) { order: 3; } .ph-stats > .th-stat:nth-child(6) { order: 4; } .ph-stats::after { content: ''; order: 5; flex-basis: 100%; height: 0; margin-top: -8px; } .ph-stats > .th-stat:nth-child(4) { order: 6; } .ph-stats > .th-stat:nth-child(5) { order: 7; } }
+@media (max-width: 640px) { .ph-stats { row-gap: 8px; } .ph-stats > .th-stat.th-stat { padding: 14px 20px 0 12px; min-height: 64px; } .ph-stats .th-stat b { font-size: 32px; } .ph-stats .th-stat > span { font-size: 11px; } .ph-stats > .th-stat { order: 9; } .ph-stats > .th-stat:nth-child(1) { order: 1; } .ph-stats > .th-stat:nth-child(2) { order: 2; } .ph-stats > .th-stat:nth-child(3) { order: 3; } .ph-stats > .th-stat:nth-child(6) { order: 4; } .ph-stats::after { content: ''; order: 5; flex-basis: 100%; height: 0; margin-top: -8px; } .ph-stats > .th-stat:nth-child(4) { order: 6; } .ph-stats > .th-stat:nth-child(5) { order: 7; } }
 .ph-stats .th-stat b .w { color: var(--felt-text); }
 .ph-stats .th-stat b .l { color: var(--crimson-text); }
 .ph-stats .th-stat b .s { color: #8E8E8E; }
@@ -1201,7 +1201,7 @@ function viewPlayer(id) {
     '<div class="th-stat"><b>' + pct + '</b><span>результативність</span></div>' +
     '<div class="th-stat"><b><span class="w">' + p.wins + '</span><span class="s"> / </span><span class="d">' + p.draws + '</span><span class="s"> / </span><span class="l">' + p.losses + '</span></b><span>перемоги / нічиї / поразки</span></div>' +
     (function () { var nw = playerWins(p).length; return '' +
-    (nw ? '<div class="th-stat"><b>' + nw + '</b><span>' + plural(nw, 'виграний турнір', 'виграні турніри', 'виграних турнірів') + '</span></div>' : '') + '</div>'; })();
+    (nw ? '<div class="th-stat"><b>' + nw + '</b><span>' + plural(nw, 'трофей', 'трофеї', 'трофеїв') + '</span></div>' : '') + '</div>'; })();
   var won = playerWins(p);
   if (won.length) {
     var unit = won.map(function (t) { var y = yy(t.createdAt); return RIBCHECK + '<a class="rb" href="#t-' + esc(t.id) + '" style="text-decoration:none">Переможець<i class="dia" aria-hidden="true"></i>' + esc(ribName(t)) + (y ? '<span class="yr">’' + y + '</span>' : '') + '</a>'; }).join('');
